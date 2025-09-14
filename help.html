@@ -1,0 +1,316 @@
+{% load static %}
+{% block content %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Support Team</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f7f6;
+        }
+
+        .team-header {
+            background-color: #2c3e50;
+            color: white;
+            padding: 40px 0;
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .team-section {
+            padding: 0 15px 40px;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: #7f8c8d;
+            margin-bottom: 40px;
+            font-size: 1.2rem;
+        }
+
+        .team-member {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+            height: 100%;
+            margin-bottom: 20px;
+        }
+
+        .team-member:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+        }
+
+        .member-image {
+            position: relative;
+            height: 220px;
+            background: linear-gradient(135deg, #3498db, #2c3e50);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .member-image img {
+            width: 140px;
+            height: 140px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 5px solid white;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .contact-badge {
+            position: absolute;
+            bottom: 20px;
+            display: flex;
+            gap: 15px;
+            background: rgba(255,255,255,0.9);
+            padding: 10px 15px;
+            border-radius: 30px;
+        }
+
+        .contact-badge a {
+            color: #3498db;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+        }
+
+        .contact-badge a:hover {
+            color: #2c3e50;
+            transform: scale(1.2);
+        }
+
+        .member-info {
+            padding: 25px;
+        }
+
+        .member-info h3 {
+            font-size: 1.4rem;
+            color: #2c3e50;
+            margin-bottom: 8px;
+        }
+
+        .position {
+            color: #3498db;
+            font-weight: 600;
+            margin-bottom: 10px;
+            font-size: 1rem;
+        }
+
+        .expertise {
+            color: #7f8c8d;
+            font-size: 0.95rem;
+            margin-bottom: 15px;
+        }
+
+        .member-contact p {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin: 8px 0;
+            color: #34495e;
+            font-size: 0.9rem;
+        }
+
+        .member-contact i {
+            width: 20px;
+            color: #3498db;
+            text-align: center;
+        }
+
+        .contact-btn {
+            background: linear-gradient(to right, #3498db, #2c3e50);
+            color: white;
+            border: none;
+            padding: 12px;
+            border-radius: 5px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            width: 100%;
+            margin-top: 15px;
+        }
+
+        .contact-btn:hover {
+            background: linear-gradient(to right, #2c3e50, #3498db);
+            transform: translateY(-3px);
+        }
+
+        footer {
+            background-color: #2c3e50;
+            color: white;
+            text-align: center;
+            padding: 20px 0;
+            margin-top: 40px;
+        }
+
+        @media (max-width: 768px) {
+            .member-image {
+                height: 180px;
+            }
+            
+            .member-image img {
+                width: 120px;
+                height: 120px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="team-header">
+        <div class="container">
+            <h1>Our Support Team</h1>
+            <p class="lead">Meet the experts dedicated to helping you succeed / We're available to assist you with any questions or concerns</p>
+        </div>
+    </div>
+
+    <div class="container-fluid team-section">
+        <div class="container">
+          
+            
+            <div class="row">
+                <!-- Team Member 1 -->
+                <div class="col-lg-3 col-md-6 col-sm-6">
+                    <div class="team-member">
+                        <div class="member-image">
+                            <img src='{% static "images/12.jpg" %}' alt="Sarah Johnson">
+                            <div class="contact-badge">
+                                <a href="mailto:212313@kit.ac.in"><i class="fas fa-envelope"></i></a>
+                                <a href="tel:+917380894307"><i class="fas fa-phone"></i></a>
+                                <a href="https://wa.me/917380894307"><i class="fab fa-whatsapp"></i></a>
+                            </div>
+                        </div>
+                        <div class="member-info">
+                            <h3>Amit Kumar</h3>
+                            <p class="position">Full Stack Developer</p>
+                            <p class="expertise">Specializes in system access and technical issues</p>
+                            <div class="member-contact">
+                                <p><i class="fas fa-envelope"></i> 212313@kit.ac.in</p>
+                                <p><i class="fas fa-phone"></i> +91 7380894307</p>
+                                <p><i class="fas fa-clock"></i> Sat-Sun, 9PM-5AM</p>
+                            </div>
+                            <button class="contact-btn" onclick="location.href='mailto:sarah@kit.edu'">
+                                <i class="fas fa-paper-plane"></i> Contact Amit
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Team Member 2 -->
+                <div class="col-lg-3 col-md-6 col-sm-6">
+                    <div class="team-member">
+                        <div class="member-image">
+                            <img src="{% static 'images/sab.jpg' %}" alt="Raj Patel">
+                            <div class="contact-badge">
+                                <a href="mailto:212292@kit.ac.in"><i class="fas fa-envelope"></i></a>
+                                <a href="tel:+919955880549"><i class="fas fa-phone"></i></a>
+                                <a href="https://wa.me/919955880549"><i class="fab fa-whatsapp"></i></a>
+                            </div>
+                        </div>
+                        <div class="member-info">
+                            <h3>Saurabh Kumar</h3>
+                            <p class="position">UI/UX Designer </p>
+                            <p class="expertise">Expert in enrollment and documentation</p>
+                            <div class="member-contact">
+                                <p><i class="fas fa-envelope"></i> 212292@kit.ac.in</p>
+                                <p><i class="fas fa-phone"></i> +91 9955880549</p>
+                                <p><i class="fas fa-clock"></i> Mon-Sat, 9:AM-5PM</p>
+                            </div>
+                            <button class="contact-btn" onclick="location.href='mailto:raj@kit.edu'">
+                                <i class="fas fa-paper-plane"></i> Contact Saurabh
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Team Member 3 -->
+                <div class="col-lg-3 col-md-6 col-sm-6">
+                    <div class="team-member">
+                        <div class="member-image">
+                            <img src="{% static 'images/sri.jpg' %}" alt="Priya Sharma">
+                            <div class="contact-badge">
+                                <a href="mailto:Sva16081999@gmail.com"><i class="fas fa-envelope"></i></a>
+                                <a href="tel:+916388714912"><i class="fas fa-phone"></i></a>
+                                <a href="https://wa.me/916388714912"><i class="fab fa-whatsapp"></i></a>
+                            </div>
+                        </div>
+                        <div class="member-info">
+                            <h3>Srihansh Agrahari</h3>
+                            <p class="position">Project Supportive</p>
+                            <p class="expertise">Handles related to any concer and problem in project</p>
+                            <div class="member-contact">
+                                <p><i class="fas fa-envelope"></i>Sva16081999@gmail.com </p>
+                                <p><i class="fas fa-phone"></i> +91 6388714912</p>
+                                <p><i class="fas fa-clock"></i> Mon-Sat, 9AM-5PM</p>
+                            </div>
+                            <button class="contact-btn" onclick="location.href='mailto:priya@kit.edu'">
+                                <i class="fas fa-paper-plane"></i> Contact Srihansh
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Team Member 4 -->
+                <div class="col-lg-3 col-md-6 col-sm-6">
+                    <div class="team-member">
+                        <div class="member-image">
+                            <img src="{% static 'images/Yog.jpg' %}" alt="Amit Kumar">
+                            <div class="contact-badge">
+                                <a href="mailto:yogeshtripathi912@gmail.com"><i class="fas fa-envelope"></i></a>
+                                <a href="tel:+917310330381"><i class="fas fa-phone"></i></a>
+                                <a href="https://wa.me/917310330381"><i class="fab fa-whatsapp"></i></a>
+                            </div>
+                        </div>
+                        <div class="member-info">
+                            <h3>Yogesh Tripathi </h3>
+                            <p class="position">Testing Engineer</p>
+                            <p class="expertise">Validate systems, fix bugs, support seamless operations</p>
+                            <div class="member-contact">
+                                <p><i class="fas fa-envelope"></i> yogeshtripathi912@gmail.com</p>
+                                <p><i class="fas fa-phone"></i> +91 7310330381</p>
+                                <p><i class="fas fa-clock"></i> Mon-Fri, 9:30AM-5:30PM</p>
+                            </div>
+                            <button class="contact-btn" onclick="location.href='mailto:amit@kit.edu'">
+                                <i class="fas fa-paper-plane"></i> Contact Yogesh 
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 All rights reserved by Kanpur Institute of Technology</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const contactButtons = document.querySelectorAll('.contact-btn');
+            
+            contactButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    console.log(`Contacting ${this.textContent.trim()}`);
+                });
+            });
+        });
+    </script>
+</body>
+</html>
+{% endblock %}

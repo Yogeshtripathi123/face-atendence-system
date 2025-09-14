@@ -1,0 +1,560 @@
+{% load static %}
+{% block content %}
+
+<div class="admin-dashboard", style="margin-top: -30px;">
+    <!-- Dashboard Header -->
+    <div class="dashboard-header">
+        <div class="header-content">
+            <h1><i class="fas fa-tachometer-alt"></i> Admin Dashboard</h1>
+            <p class="welcome-message">Welcome back, Administrator</p>
+        </div>
+        <div class="header-actions">
+            <div class="notification-bell">
+                <i class="fas fa-bell"></i>
+                <span class="notification-count">3</span>
+            </div>
+            <div class="user-profile">
+                <div class="profile-container" onclick="toggleDropdown()">
+                    <img src="{% static 'images/hod.jpg' %}" 
+                         alt="Admin Profile" class="profile-image">
+                    <span class="profile-name", style="color:black;">Rahul Singh</span>
+                    <i class="fas fa-caret-down"></i>
+                </div>
+                
+                <div class="profile-dropdown" id="profileDropdown">
+                    <a href="#" class="dropdown-item">
+                        <i class="fas fa-cog"></i> Settings
+                    </a>
+                    <a href="{% url 'help' %}" class="dropdown-item">
+                        <i class="fas fa-question-circle"></i> Help
+                    </a>
+                    <a href="{% url 'admin_logout' %}" class="dropdown-item">
+                        <i class="fas fa-sign-out-alt"></i> Logout
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Dashboard Cards -->
+    <div class="dashboard-cards">
+        <!-- Card 1 - Add Student -->
+        <a href="{% url 'add_student' %}" class="dashboard-card card-add-student">
+            <div class="card-icon">
+                <i class="fas fa-user-plus"></i>
+            </div>
+            <div class="card-content">
+                <h3>Add New Student</h3>
+                <p>Register new students to the system</p>
+            </div>
+            <div class="card-stats">
+                <span><i class="fas fa-users"></i> 124 Total</span>
+            </div>
+        </a>
+
+        <!-- Card 2 - Search Student -->
+        <a href="{% url 'search_student' %}" class="dashboard-card card-search">
+            <div class="card-icon">
+                <i class="fas fa-search"></i>
+            </div>
+            <div class="card-content">
+                <h3>Student Records</h3>
+                <p>View and manage student information</p>
+            </div>
+            <div class="card-stats">
+                <span><i class="fas fa-database"></i> 8 Departments</span>
+            </div>
+        </a>
+
+        <!-- Card 3 - Attendance -->
+        <a href="{% url 'attendance_list' %}" class="dashboard-card card-attendance">
+            <div class="card-icon">
+                <i class="fas fa-clipboard-check"></i>
+            </div>
+            <div class="card-content">
+                <h3>Attendance Records</h3>
+                <p>View and analyze attendance data</p>
+            </div>
+            <div class="card-stats">
+                <span><i class="fas fa-calendar-day"></i> Today: 87%</span>
+            </div>
+        </a>
+
+        <!-- Card 4 - Images -->
+        <a href="{% url 'images_details' %}" class="dashboard-card card-images">
+            <div class="card-icon">
+                <i class="fas fa-images"></i>
+            </div>
+            <div class="card-content">
+                <h3>Student Images</h3>
+                <p>Manage facial recognition images</p>
+            </div>
+            <div class="card-stats">
+                <span><i class="fas fa-portrait"></i> 98% Complete</span>
+            </div>
+        </a>
+
+        <!-- Card 5 - Mark Attendance -->
+        <a href="{% url 'mark_attendance' %}" class="dashboard-card card-mark-attendance">
+            <div class="card-icon">
+                <i class="fas fa-fingerprint"></i>
+            </div>
+            <div class="card-content">
+                <h3>Mark Attendance</h3>
+                <p>Take attendance using face recognition</p>
+            </div>
+            <div class="card-stats">
+                <span><i class="fas fa-clock"></i> Last: 10:30 AM</span>
+            </div>
+        </a>
+
+        <!-- Card 6 - Help -->
+        <a href="{% url 'help' %}" class="dashboard-card card-help">
+            <div class="card-icon">
+                <i class="fas fa-question-circle"></i>
+            </div>
+            <div class="card-content">
+                <h3>Help & Support</h3>
+                <p>Get assistance with the system</p>
+            </div>
+            <div class="card-stats">
+                <span><i class="fas fa-headset"></i> 24/7 Support</span>
+            </div>
+        </a>
+
+        <!-- New Card 7 - Reports -->
+      
+
+        <!-- New Card 8 - Settings 
+        <a href="#" class="dashboard-card card-settings">
+            <div class="card-icon">
+                <i class="fas fa-cogs"></i>
+            </div>
+            <div class="card-content">
+                <h3>System Settings</h3>
+                <p>Configure application preferences</p>
+            </div>
+            <div class="card-stats">
+                <span><i class="fas fa-sliders-h"></i> 5 Modules</span>
+            </div>
+        </a>-->
+    </div>
+
+    <!-- Quick Stats Section -->
+    <div class="quick-stats">
+        <div class="stat-card">
+            <i class="fas fa-users stat-icon"></i>
+            <div class="stat-content">
+                <h4>Total Students</h4>
+                <p>1,248</p>
+            </div>
+        </div>
+        <div class="stat-card">
+            <i class="fas fa-calendar-check stat-icon"></i>
+            <div class="stat-content">
+                <h4>Today's Attendance</h4>
+                <p>87%</p>
+            </div>
+        </div>
+        <div class="stat-card">
+            <i class="fas fa-portrait stat-icon"></i>
+            <div class="stat-content">
+                <h4>Images Registered</h4>
+                <p>92%</p>
+            </div>
+        </div>
+        <div class="stat-card">
+            <i class="fas fa-bell stat-icon"></i>
+            <div class="stat-content">
+                <h4>Pending Actions</h4>
+                <p>3</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    /* Base Styles */
+    :root {
+        --primary-color: #4361ee;
+        --secondary-color: #3f37c9;
+        --accent-color: #4895ef;
+        --success-color: #4cc9f0;
+        --warning-color: #f8961e;
+        --danger-color: #f72585;
+        --dark-color: #212529;
+        --light-color: #f8f9fa;
+        --card-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    }
+
+    .user-profile {
+        position: relative;
+        display: inline-block;
+        cursor: pointer;
+    }
+    
+    .profile-container {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 8px 12px;
+        border-radius: 4px;
+        transition: background-color 0.3s;
+    }
+    
+    .profile-container:hover {
+        background-color: rgba(255, 255, 255, 0.1);
+    }
+    
+    .profile-image {
+        width: 36px;
+        height: 36px;
+        border-radius: 50%;
+        object-fit: cover;
+    }
+    
+    .profile-name {
+        font-weight: 500;
+        color: white;
+    }
+    
+    .profile-dropdown {
+        position: absolute;
+        right: 0;
+        top: 100%;
+        background-color: white;
+        min-width: 200px;
+        box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+        border-radius: 4px;
+        padding: 8px 0;
+        z-index: 1000;
+        display: none;
+    }
+    
+    .profile-dropdown.show {
+        display: block;
+    }
+    
+    .dropdown-item {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 8px 16px;
+        color: #333;
+        text-decoration: none;
+        transition: background-color 0.3s;
+    }
+    
+    .dropdown-item:hover {
+        background-color: #f5f5f5;
+        color: #2563eb;
+    }
+    
+    .dropdown-item i {
+        width: 20px;
+        text-align: center;
+    }
+
+
+    .admin-dashboard {
+        padding: 2rem;
+        max-width: 1400px;
+        margin: 0 auto;
+    }
+
+    /* Dashboard Header */
+    .dashboard-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 2rem;
+        padding-bottom: 1rem;
+        border-bottom: 1px solid #eee;
+    }
+
+    .header-content h1 {
+        font-size: 1.8rem;
+        color: var(--dark-color);
+        margin-bottom: 0.5rem;
+        display: flex;
+        align-items: center;
+        gap: 0.8rem;
+    }
+
+    .header-content h1 i {
+        color: var(--primary-color);
+    }
+
+    .welcome-message {
+        color: #6c757d;
+        margin: 0;
+    }
+
+    .header-actions {
+        display: flex;
+        align-items: center;
+        gap: 1.5rem;
+    }
+
+    .notification-bell {
+        position: relative;
+        font-size: 1.2rem;
+        color: #6c757d;
+        cursor: pointer;
+    }
+
+    .notification-count {
+        position: absolute;
+        top: -8px;
+        right: -8px;
+        background: var(--danger-color);
+        color: white;
+        border-radius: 50%;
+        width: 20px;
+        height: 20px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 0.7rem;
+    }
+
+    .user-profile {
+        display: flex;
+        align-items: center;
+        gap: 0.8rem;
+    }
+
+    .profile-image {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        object-fit: cover;
+        border: 2px solid var(--primary-color);
+    }
+
+    .profile-name {
+        font-weight: 500;
+    }
+
+    /* Dashboard Cards */
+    .dashboard-cards {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+        gap: 1.5rem;
+        margin-bottom: 2rem;
+    }
+
+    .dashboard-card {
+        display: flex;
+        flex-direction: column;
+        background: white;
+        border-radius: 10px;
+        padding: 1.5rem;
+        text-decoration: none;
+        color: var(--dark-color);
+        box-shadow: var(--card-shadow);
+        transition: all 0.3s ease;
+        border-left: 4px solid var(--primary-color);
+    }
+
+    .dashboard-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+    }
+
+    /* Card Color Coding */
+    .card-add-student {
+        border-left-color: var(--success-color);
+    }
+
+    .card-search {
+        border-left-color: var(--accent-color);
+    }
+
+    .card-attendance {
+        border-left-color: #9d4edd;
+    }
+
+    .card-images {
+        border-left-color: #f8961e;
+    }
+
+    .card-mark-attendance {
+        border-left-color: #43aa8b;
+    }
+
+    .card-help {
+        border-left-color: #6c757d;
+    }
+
+    .card-reports {
+        border-left-color: #577590;
+    }
+
+    .card-settings {
+        border-left-color: #4a4e69;
+    }
+
+    .card-icon {
+        font-size: 2rem;
+        margin-bottom: 1rem;
+        color: var(--primary-color);
+    }
+
+    /* Icon color coding */
+    .card-add-student .card-icon {
+        color: var(--success-color);
+    }
+
+    .card-search .card-icon {
+        color: var(--accent-color);
+    }
+
+    .card-attendance .card-icon {
+        color: #9d4edd;
+    }
+
+    .card-images .card-icon {
+        color: #f8961e;
+    }
+
+    .card-mark-attendance .card-icon {
+        color: #43aa8b;
+    }
+
+    .card-help .card-icon {
+        color: #6c757d;
+    }
+
+    .card-reports .card-icon {
+        color: #577590;
+    }
+
+    .card-settings .card-icon {
+        color: #4a4e69;
+    }
+
+    .card-content h3 {
+        margin: 0 0 0.5rem 0;
+        font-size: 1.2rem;
+    }
+
+    .card-content p {
+        margin: 0;
+        color: #666;
+        font-size: 0.9rem;
+        min-height: 40px;
+    }
+
+    .card-stats {
+        margin-top: 1rem;
+        padding-top: 0.8rem;
+        border-top: 1px solid #eee;
+        font-size: 0.8rem;
+        color: #6c757d;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+    }
+
+    /* Quick Stats */
+    .quick-stats {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+        gap: 1.5rem;
+        margin-top: 2rem;
+    }
+
+    .stat-card {
+        background: white;
+        border-radius: 8px;
+        padding: 1.2rem;
+        box-shadow: var(--card-shadow);
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+    }
+
+    .stat-icon {
+        font-size: 1.5rem;
+        color: var(--primary-color);
+        background: #f0f5ff;
+        padding: 1rem;
+        border-radius: 8px;
+    }
+
+    .stat-content h4 {
+        margin: 0 0 0.3rem 0;
+        font-size: 0.9rem;
+        color: #6c757d;
+        font-weight: 500;
+    }
+
+    .stat-content p {
+        margin: 0;
+        font-size: 1.3rem;
+        font-weight: 600;
+        color: var(--dark-color);
+    }
+
+    /* Responsive Design */
+    @media (max-width: 992px) {
+        .dashboard-cards {
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+        }
+    }
+
+    @media (max-width: 768px) {
+        .dashboard-header {
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 1rem;
+        }
+
+        .header-actions {
+            width: 100%;
+            justify-content: space-between;
+        }
+
+        .quick-stats {
+            grid-template-columns: repeat(2, 1fr);
+        }
+    }
+
+    @media (max-width: 576px) {
+        .admin-dashboard {
+            padding: 1rem;
+        }
+
+        .dashboard-cards {
+            grid-template-columns: 1fr;
+        }
+
+        .quick-stats {
+            grid-template-columns: 1fr;
+        }
+    }
+</style>
+
+
+<script>
+    function toggleDropdown() {
+        const dropdown = document.getElementById('profileDropdown');
+        dropdown.classList.toggle('show');
+    }
+    
+    // Close dropdown when clicking outside
+    window.addEventListener('click', function(event) {
+        const dropdown = document.getElementById('profileDropdown');
+        const profileContainer = document.querySelector('.profile-container');
+        
+        if (!profileContainer.contains(event.target)) {
+            dropdown.classList.remove('show');
+        }
+    });
+</script>
+
+<!-- Font Awesome for icons -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+
+{% endblock %}

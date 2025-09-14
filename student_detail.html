@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block content %}
+<div class="container mt-5">
+  <div class="card shadow-lg rounded">
+    <div class="card-header bg-primary text-white">
+      <h3 class="mb-0"><i class="bi bi-person-circle me-2"></i>Student Details</h3>
+    </div>
+
+    <div class="card-body">
+      <div class="row g-3">
+        <div class="col-md-6">
+          <label class="fw-bold">Name:</label>
+          <p>{{ student.first_name }} {{ student.last_name }}</p>
+        </div>
+
+        <div class="col-md-6">
+          <label class="fw-bold">Roll Number:</label>
+          <p>{{ student.roll_number }}</p>
+        </div>
+
+        <div class="col-md-6">
+          <label class="fw-bold">Department:</label>
+          <p>{{ student.get_department_display }}</p>
+        </div>
+
+        <div class="col-md-6">
+          <label class="fw-bold">Session:</label>
+          <p>{{ student.session }}</p>
+        </div>
+
+        <div class="col-md-6">
+          <label class="fw-bold">Section:</label>
+          <p>{{ student.section }}</p>
+        </div>
+
+        <div class="col-md-6">
+          <label class="fw-bold">Semester:</label>
+          <p>{{ student.semester }}</p>
+        </div>
+      </div>
+
+      <div class="mt-4 text-end">
+        <a href="{% url 'edit_student' student.pk %}" class="btn btn-warning">
+          <i class="bi bi-pencil-square"></i> Edit Details
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
